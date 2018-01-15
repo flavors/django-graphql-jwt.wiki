@@ -28,4 +28,13 @@ when: t = orig_iat + JWT_REFRESH_EXPIRATION_DELTA
 refreshToken (t): error!
 ```
 
+the settings:
+```sh
+JWT_VERIFY_EXPIRATION=true
+JWT_REFRESH_EXPIRATION_DELTA=days=7
+JWT_EXPIRATION_DELTA=minutes=5
+```
+
+It means that you need to refresh every 5 mins and even you keep on refreshing token every 5 mins, you will still be logout in 7 days after the first token has been issued.
+
 Signature verification is disabled by default `JWT_VERIFY_EXPIRATION=false`.
