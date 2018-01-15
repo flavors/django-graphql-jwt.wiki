@@ -1,6 +1,3 @@
-Token expiration
-----------------
-
 Refresh and keeping tokens alive.
 
 ![before](https://user-images.githubusercontent.com/5514990/34951332-e67845f0-fa3b-11e7-8e72-09d610e73025.png)
