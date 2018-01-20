@@ -2,7 +2,7 @@ Refresh and keeping tokens alive.
 
 ![before](https://user-images.githubusercontent.com/5514990/34951332-e67845f0-fa3b-11e7-8e72-09d610e73025.png)
 
-Refresh after 4 minutes
+Refresh after 4 minutes...
 
 ![after](https://user-images.githubusercontent.com/5514990/34951331-e2ff9680-fa3b-11e7-8f0a-dbb3845367a7.png)
 
