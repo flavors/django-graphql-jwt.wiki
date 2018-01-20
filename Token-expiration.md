@@ -28,7 +28,8 @@ when: t = orig_iat + JWT_REFRESH_EXPIRATION_DELTA
 refreshToken (t): error!
 ```
 
-the settings:
+the environment variables:
+
 ```sh
 JWT_VERIFY_EXPIRATION=true
 JWT_REFRESH_EXPIRATION_DELTA=days=7
