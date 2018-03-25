@@ -68,7 +68,7 @@ class DeleteUser(graphene.Mutation):
 
 ## @staff_member_required
 
-A view decorated with this function will having the following behavior:
+A resolver or mutation decorated with this function will having the following behavior:
 
 If the user is logged in, is a staff member (`User.is_staff=True`), and is active (`User.is_active=True`), execute the function normally.
 
