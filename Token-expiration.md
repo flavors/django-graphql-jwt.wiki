@@ -53,6 +53,8 @@ refreshToken (t): error!
 
 # Long running refresh tokens
 
+Refresh tokens stored on database.
+
 Add `graphql_jwt.refresh_token` to your *INSTALLED_APPS* settings:
 
 ```py
