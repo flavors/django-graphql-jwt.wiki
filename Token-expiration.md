@@ -140,3 +140,5 @@ usage: cleartokens [--expired]
 optional arguments:
   --expired             Clears expired tokens
 ```
+
+The `--expired` argument allows the user to remove those refresh tokens whose lifetime is greater than the amount specified by `JWT_REFRESH_EXPIRATION_DELTA` settings.
