@@ -20,6 +20,17 @@ GRAPHQL_JWT = {
 
 It means that you need to refresh every 5 mins and even you keep on refreshing token every 5 mins, you will still be logout in 7 days after the first token has been issued.
 
+## Queries
+
+```graphql
+mutation RefreshToken($token: String!) {
+  refreshToken(token: $token) {
+    token
+    payload
+  }
+}
+```
+
 **Refresh and keeping tokens alive**
 
 ![before](https://user-images.githubusercontent.com/5514990/34951332-e67845f0-fa3b-11e7-8e72-09d610e73025.png)
@@ -96,6 +107,8 @@ class Mutations(graphene.ObjectType):
 
 schema = graphene.Schema(mutation=Mutations)
 ```
+
+## Queries
 
 - `tokenAuth` to authenticate the user and obtain the JSON Web Token and refresh token.
 
