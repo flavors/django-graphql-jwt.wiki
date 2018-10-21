@@ -145,7 +145,7 @@ mutation RevokeToken($refreshToken: String!) {
 
 ## Unlimited refresh
 
-Configure the `JWT_REFRESH_EXPIRED_HANDLER` setting that checks if the token is expired.
+Configure the `JWT_REFRESH_EXPIRED_HANDLER` setting that checks if the refresh token is expired.
 
 ```py
 GRAPHQL_JWT = {
