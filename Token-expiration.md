@@ -143,6 +143,32 @@ mutation RevokeToken($refreshToken: String!) {
 }
 ```
 
+## Unlimited refresh
+
+Configure the `JWT_REFRESH_EXPIRED_HANDLER` setting that checks if the token is expired.
+
+```py
+GRAPHQL_JWT = {
+    'JWT_VERIFY_EXPIRATION': True,
+    'JWT_LONG_RUNNING_REFRESH_TOKEN': True,
+    'JWT_REFRESH_EXPIRED_HANDLER': lambda orig_iat, context: False,
+}
+```
+
+## One time only use refresh token
+Automatically revoke a refresh token after it has been used.
+
+```py
+from django.dispatch import receiver
+
+from graphql_jwt.refresh_token.signals import refresh_token_rotated
+
+
+@receiver(refresh_token_rotated)
+def refresh_token_rotated(sender, refresh_token, **kwargs):
+    refresh_token.revoke()
+```
+
 ## Clear refresh tokens
 
 Delete revoked refresh tokens with `cleartokens` command.
