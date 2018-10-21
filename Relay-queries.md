@@ -18,6 +18,8 @@ mutation VerifyToken($token: String!) {
 }
 ```
 
+## Single token refresh
+
 - `refreshToken` to obtain a brand new *token* with renewed expiration time for **non-expired tokens**.
 
 ```graphql
@@ -25,6 +27,30 @@ mutation RefreshToken($token: String!) {
   refreshToken(input: {token: $token}) {
     token
     payload
+  }
+}
+```
+
+## Long running refresh tokens 
+
+- `refreshToken` to refresh the *token* using a valid `refreshToken`.
+
+```graphql
+mutation RefreshToken($refreshToken: String!) {
+  refreshToken(input: {refreshToken: $refreshToken}) {
+    token
+    refreshToken
+    payload
+  }
+}
+```
+
+- `revokeToken` to revoke a valid `refreshToken`.
+
+```graphql
+mutation RevokeToken($refreshToken: String!) {
+  revokeToken(input: {refreshToken: $refreshToken}) {
+    revoked
   }
 }
 ```
